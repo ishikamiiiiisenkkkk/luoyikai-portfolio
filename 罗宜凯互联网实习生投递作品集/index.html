@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>罗宜凯｜互联网/游戏实习生作品集</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6b78;
+      --line: #dbe3e7;
+      --bg: #f6f8f9;
+      --panel: #ffffff;
+      --blue: #245e7a;
+      --green: #4e9b7a;
+      --orange: #c96a3b;
+      --purple: #7467a8;
+      --shadow: 0 14px 38px rgba(20, 33, 45, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 18px;
+    }
+
+    .nav a:hover { color: var(--blue); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 22px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-main,
+    .side-panel,
+    .work-card,
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .hero-main {
+      padding: 34px;
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 240px;
+      height: 7px;
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--orange));
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.14;
+      margin: 0 0 18px;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 720px;
+      margin: 0 0 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tag.blue { background: var(--blue); }
+    .tag.green { background: var(--green); }
+    .tag.orange { background: var(--orange); }
+    .tag.purple { background: var(--purple); }
+
+    .side-panel {
+      padding: 24px;
+    }
+
+    .side-panel h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quick-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .quick-list strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .quick-list span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .works {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .work-head {
+      padding: 18px 18px 14px;
+      color: #fff;
+      min-height: 124px;
+    }
+
+    .work-head.ops { background: var(--green); }
+    .work-head.plan { background: var(--blue); }
+    .work-head.report { background: var(--orange); }
+
+    .work-head .type {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: .86;
+      margin-bottom: 8px;
+    }
+
+    .work-head h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.32;
+    }
+
+    .work-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-body p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    .points {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .points li { margin-bottom: 6px; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--blue);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .note {
+      padding: 20px;
+    }
+
+    .note h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .note p,
+    .note li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .embed {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .embed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .embed-top strong { font-size: 15px; }
+    iframe {
+      width: 100%;
+      height: 640px;
+      border: 0;
+      display: block;
+      background: #eef2f4;
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      padding: 24px 22px 40px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .grid-2,
+      .works {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main { padding: 26px; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav a { margin-left: 0; margin-right: 14px; }
+      iframe { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">罗宜凯｜互联网/游戏实习生作品集</div>
+      <div>
+        <a href="#works">作品集</a>
+        <a href="#fit">投递方向</a>
+        <a href="#preview">在线预览</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Portfolio for Internship Application</div>
+        <h1>游戏社区运营与活动策划作品集</h1>
+        <p class="lead">围绕真实 TapTap 社区反馈处理、活动拆解与原创活动策划，展示用户理解、问题分层、运营复盘和方案输出能力。</p>
+        <div class="tags">
+          <span class="tag green">社区运营</span>
+          <span class="tag blue">用户反馈分析</span>
+          <span class="tag orange">活动拆解</span>
+          <span class="tag purple">活动策划</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <h2>适配岗位</h2>
+        <ul class="quick-list">
+          <li><strong>社区运营 / 用户运营</strong><span>玩家反馈处理、舆情分层、FAQ 与 SOP 沉淀。</span></li>
+          <li><strong>游戏运营 / 发行运营</strong><span>版本活动理解、社区触达、玩家问题转译。</span></li>
+          <li><strong>活动策划 / 游戏策划实习</strong><span>活动结构拆解、奖励与商业化分析、原创方案输出。</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="works">
+      <div class="section-title">
+        <h2>作品集文件</h2>
+        <p>建议在简历中放本页面链接；面试或邮件附件中可按岗位匹配单独附 PDF。</p>
+      </div>
+
+      <div class="works">
+        <article class="work-card">
+          <div class="work-head ops">
+            <div class="type">社区运营复盘</div>
+            <h3>TapTap 三款游戏社区运营复盘</h3>
+          </div>
+          <div class="work-body">
+            <p>基于《浮岛冒险》《部落与弯刀》《传说法师》的真实社区记录，整理玩家反馈处理流程和运营方法沉淀。</p>
+            <ul class="points">
+              <li>有效记录约 4563 条</li>
+              <li>反馈分层、回复 SOP、典型案例</li>
+              <li>适合社区运营/用户运营岗位</li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="./TapTap三款游戏社区运营实习投递作品集.pdf" target="_blank">打开 PDF</a>
+              <a class="button secondary" href="./TapTap三款游戏社区运营实习投递作品集.pdf" download>下载</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-head report">
+            <div class="type">活动拆解报告</div>
+            <h3>《崩坏：星穹铁道》4.2 三周年活动拆解</h3>
+          </div>
+          <div class="work-body">
+            <p>从活动概况、玩法结构、奖励与商业化、传播运营和指标猜想拆解三周年版本活动组。</p>
+            <ul class="points">
+              <li>周年福利与版本活动组合分析</li>
+              <li>奖励、付费承接与社区传播拆解</li>
+              <li>适合游戏运营/活动策划岗位</li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="./崩坏星穹铁道“4.2三周年庆典”活动深度拆解报告.pdf" target="_blank">打开 PDF</a>
+              <a class="button secondary" href="./崩坏星穹铁道“4.2三周年庆典”活动深度拆解报告.pdf" download>下载</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-head plan">
+            <div class="type">原创活动策划案</div>
+            <h3>《崩坏：星穹铁道》“星海直播季”活动策划案</h3>
+          </div>
+          <div class="work-body">
+            <p>基于版本活动包装延展原创夏季活动方案，包含玩家路径、玩法规则、奖励商业化和指标验收。</p>
+            <ul class="points">
+              <li>原创活动主题与核心玩法</li>
+              <li>代币、奖励、触达与传播设计</li>
+              <li>适合活动策划/游戏策划实习岗位</li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="./崩坏星穹铁道2026夏季版本“星海直播季”活动策划案.pdf" target="_blank">打开 PDF</a>
+              <a class="button secondary" href="./崩坏星穹铁道2026夏季版本“星海直播季”活动策划案.pdf" download>下载</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="fit">
+      <div class="section-title">
+        <h2>能力标签</h2>
+        <p>用作品集证明的不是“会玩游戏”，而是能把玩家问题、活动结构和运营目标转成清晰方案。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="note">
+          <h3>运营方向</h3>
+          <ul>
+            <li>玩家反馈收集与问题分层</li>
+            <li>社区回复 SOP 与风险优先级</li>
+            <li>高频问题 FAQ/攻略/公告沉淀</li>
+            <li>版本活动与社区传播理解</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h3>策划方向</h3>
+          <ul>
+            <li>活动玩家路径设计</li>
+            <li>奖励、代币与商业化承接</li>
+            <li>数据指标与风险预案</li>
+            <li>从竞品/舆情中提出优化方案</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="section-title">
+        <h2>快速预览</h2>
+        <p>默认预览社区运营复盘；若浏览器不支持 PDF 内嵌，可点击上方按钮打开。</p>
+      </div>
+
+      <div class="embed">
+        <div class="embed-top">
+          <strong>TapTap 三款游戏社区运营复盘</strong>
+          <a class="button secondary" href="./TapTap三款游戏社区运营实习投递作品集.pdf" target="_blank">新窗口打开</a>
+        </div>
+        <iframe src="./TapTap三款游戏社区运营实习投递作品集.pdf" title="TapTap社区运营复盘PDF预览"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 罗宜凯｜互联网/游戏实习生作品集
+  </footer>
+</body>
+</html>
